@@ -114,6 +114,12 @@ npm test        # sin dependencias ni red; Node 18 o superior
 
 Si cambias `AGENTS.md`, vuelve a probar la frase con un export inventado, en una carpeta falsa.
 
+## Proponer una mejora
+
+Si al usarlo echas algo en falta, propón el cambio con un *pull request*. Si no lo has hecho nunca, pega en tu
+asistente «Quiero proponer una mejora a El informe de tu sprint» y te acompaña paso a paso. Qué se acepta, en
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Licencia
 
 Código con licencia [MIT](LICENSE). Hecho por [Cardan School](https://www.cardanschool.com/es?utm_source=informe-del-sprint&utm_medium=readme&utm_campaign=adviento-2026).

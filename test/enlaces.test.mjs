@@ -13,7 +13,7 @@ import { PIE } from '../informe.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
 const esWeb = (u) => /^(https?:\/\/)?([\w-]+\.)*cardanschool\.com(?![\w.-])/.test(u);
-const validas = (medios) => medios.flatMap((m) => [L.conUtm(L.WEB_ES, m), L.conUtm(L.ADVIENTO, m)]);
+const validas = (medios) => medios.flatMap((m) => [L.conUtm(L.WEB_ES, m), L.conUtm(L.ADVIENTO, m), L.conUtm(L.TEMARIO_GIT, m)]);
 
 // En un texto en Markdown: cada enlace a la web tiene que ser uno de los previstos para ese archivo, y fuera de los
 // enlaces no puede quedar el dominio suelto (GitHub y muchos lectores lo convierten en un enlace sin marca).
@@ -48,7 +48,9 @@ test('README, AGENTS.md, SECURITY.md y las notas de ejemplo: cada enlace a la we
   for (const [f, m] of Object.entries(MEDIOS)) assert.deepEqual(faltas(rd(f), m), [], f);
   const urls = (f) => [...rd(f).matchAll(/\]\(([^)\s]+)\)/g)].map((x) => x[1]).filter(esWeb);
   assert.deepEqual([...new Set(urls('README.md'))].sort(), [L.conUtm(L.ADVIENTO, 'readme'), L.conUtm(L.WEB_ES, 'readme')]);
-  assert.deepEqual(urls('AGENTS.md'), [L.conUtm(L.ADVIENTO, 'asistente'), L.conUtm(L.ADVIENTO, 'asistente')], 'la línea del calendario, en las dos fechas');
+  assert.deepEqual(urls('AGENTS.md'), [L.conUtm(L.ADVIENTO, 'asistente'), L.conUtm(L.ADVIENTO, 'asistente'), L.conUtm(L.TEMARIO_GIT, 'asistente')],
+    'la línea del calendario, en las dos fechas, y el temario de Git en «Proponer una mejora»');
+  assert.equal(L.conUtm(L.TEMARIO_GIT, 'asistente'), 'https://www.cardanschool.com/es/full-path-landing?utm_source=informe-del-sprint&utm_medium=asistente&utm_campaign=adviento-2026#temario', 'la marca va antes del ancla');
   assert.ok(rd('AGENTS.md').replace(/\s+/g, ' ').includes('El enlace va entero, como está aquí'), 'el asistente no recorta el enlace');
 });
 

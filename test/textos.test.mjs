@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
 const REPO = 'https://github.com/CardanSchool/informe-del-sprint';
-const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'informe.mjs', 'ejemplo/notas.md', 'ejemplo/informe-del-sprint.html',
+const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'CONTRIBUTING.md', 'LICENSE','informe.mjs', 'ejemplo/notas.md', 'ejemplo/informe-del-sprint.html',
   'docs/llms.txt', 'docs/index.html', 'src/app/shell.html', 'src/app/pagina.js', 'src/app/logica.js', 'src/build.mjs', 'src/og-image.mjs'];
 // Los repos que se enlazan: este y las otras dos herramientas abiertas de la escuela, que ya son públicas.
 const REPOS = [REPO, 'https://github.com/CardanSchool/builder-recap', 'https://github.com/CardanSchool/platon'];
