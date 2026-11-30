@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITULO--></title>
+<meta name="description" content="<!--DESCRIPCION-->">
+<link rel="canonical" href="<!--PAGINA-->">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<!--TITULO-->">
+<meta property="og:description" content="<!--DESCRIPCION-->">
+<meta property="og:url" content="<!--PAGINA-->">
+<meta property="og:site_name" content="Cardan School">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="<!--OG_IMAGEN-->">
+<meta property="og:image:width" content="<!--OG_ANCHO-->">
+<meta property="og:image:height" content="<!--OG_ALTO-->">
+<meta property="og:image:alt" content="<!--OG_ALT-->">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="<!--OG_IMAGEN-->">
+<!--JSONLD-->
+<link rel="icon" href="<!--FAVICON-->">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><img class="gimbal" src="<!--GIMBAL-->" alt=""></div>
+<header class="cabecera">
+  <a href="<!--WEB_ES-->" class="marca"><img src="<!--LOCKUP-->" alt="Cardan School · Your AI-native school" width="186" height="25"></a>
+  <a href="<!--WEB_ES-->" class="web">www.cardanschool.com</a>
+</header>
+<main>
+  <section class="intro">
+    <p class="antetitulo">El informe de tu sprint</p>
+    <h1>Cada cifra, <em>con su fila</em></h1>
+    <p>Acaba el sprint y toca contar cómo ha ido: lo hecho frente a lo comprometido, lo que entró a mitad y por qué se
+      quedó lo que se quedó. Tu asistente de IA lo monta a partir del export de tu gestor de tareas.</p>
+    <p>Con una regla: las cuentas las hace un programa, no la IA, y cada cifra lleva a las filas del export de las
+      que sale.</p>
+  </section>
+
+  <section id="frase" class="bloque">
+    <h2>La frase</h2>
+    <p>Pégala en Claude Code, Codex, Cursor o el agente que uses en tu ordenador. Tiene que poder ejecutar código
+      (Node 18 o superior): en ChatGPT no funciona, porque su intérprete ejecuta Python, no Node.</p>
+    <div class="frase">
+      <p class="frase-rotulo">Para empezar</p>
+      <code id="frase-empezar"><!--FRASE--></code>
+      <button type="button" class="principal" data-copiar="frase-empezar">Copiar</button>
+    </div>
+    <p class="nota">Las instrucciones y el programa están en abierto: <a href="<!--REPO-->"><!--REPO_CORTO--></a>.</p>
+  </section>
+
+  <section id="como" class="bloque">
+    <h2>Quién hace qué</h2>
+    <ol class="pasos">
+      <li><strong>Tú</strong>Sacas el export del sprint en CSV (Jira, Linear, ClickUp…) y le dices dónde está y sus fechas.</li>
+      <li><strong>El programa</strong>Hace las cuentas: lo hecho, lo comprometido, lo que entró a mitad y lo que quedaba cada día, con sus filas.</li>
+      <li><strong>Tu asistente</strong>Te pregunta el porqué y lo escribe con marcas en lugar de cifras. Si escribe una cifra a mano, el programa no monta la página.</li>
+    </ol>
+  </section>
+
+  <section id="que-sale" class="bloque">
+    <h2>Qué sale</h2>
+    <p>Una página, en un solo archivo HTML.</p>
+<!--QUE_SALE-->
+  </section>
+
+  <section id="ejemplo" class="bloque">
+    <h2>Un ejemplo</h2>
+    <p>El informe de un sprint inventado de dos semanas: una app de facturas. Pulsa una cifra para ver de qué filas
+      sale.</p>
+    <iframe class="informe" src="<!--EJEMPLO-->" title="Informe de ejemplo de un sprint inventado"></iframe>
+    <p class="nota"><a href="<!--EJEMPLO-->">Ábrelo a pantalla completa</a>. Está hecho con <a href="<!--CSV_EJEMPLO-->">este export</a>
+      y <a href="<!--NOTAS_EJEMPLO-->">estas notas</a> del asistente: fíjate en que no llevan ni una cifra.</p>
+  </section>
+
+  <section id="reglas" class="bloque">
+    <h2>Lo que hace y lo que no</h2>
+<!--REGLAS-->
+  </section>
+
+  <section id="preguntas" class="bloque">
+    <h2>Preguntas frecuentes</h2>
+<!--PREGUNTAS-->
+  </section>
+
+  <p class="privacidad">Esta página no guarda ni envía nada.</p>
+</main>
+<footer class="pie">
+  <p>Hecho con El informe de tu sprint · Cardan School · <a href="<!--WEB_ES-->">www.cardanschool.com</a></p>
+  <p><a href="<!--REPO-->">Código abierto, licencia MIT</a></p>
+  <p class="adviento" id="adviento"><a href="<!--ADVIENTO-->"><!--ADVIENTO_DESPUES--></a>.</p>
+</footer>
+<!--SCRIPTS-->
+</body>
+</html>

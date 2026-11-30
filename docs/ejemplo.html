@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sprint 14 · El informe de tu sprint</title>
+<style>
+:root { --tinta: #1A1714; --papel: #F2EDE6; --blanco: #FFFFFF; --apagado: #6B6560; --raya: #DCD4C9; --acento: #C4693A; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; }
+a { color: inherit; text-underline-offset: 3px; }
+.antetitulo, .rotulo, th, h2 { font: 400 12px/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); }
+h1 { font: 600 clamp(30px, 5vw, 44px)/1.1 Georgia, "Times New Roman", serif; margin: 6px 0 6px; }
+.fechas { color: var(--apagado); margin: 0 0 24px; }
+.frase { font: 400 20px/1.45 Georgia, serif; margin: 0 0 28px; }
+.tarjetas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 28px; }
+.tarjeta { display: block; background: var(--blanco); border: 1px solid var(--raya); border-radius: 2px; padding: 14px; text-decoration: none; }
+.tarjeta .valor { display: block; font: 600 24px/1.2 Georgia, serif; margin-top: 6px; }
+.tarjeta .de { display: block; color: var(--apagado); font-size: 13px; margin-top: 2px; }
+.tarjeta.principal { border-color: var(--acento); }
+.tarjeta.principal .valor { color: var(--acento); }
+section { background: var(--blanco); border: 1px solid var(--raya); border-radius: 2px; padding: 22px 24px; margin: 0 0 16px; }
+h2 { margin: 0 0 10px; }
+section p, section ul { margin: 0 0 10px; max-width: 680px; }
+section li { margin: 0 0 6px; }
+a.cifra { font-weight: 600; color: var(--acento); text-decoration: none; border-bottom: 1px dotted var(--acento); }
+a.tarea { font: 400 .9em ui-monospace, Menlo, Consolas, monospace; }
+svg { width: 100%; height: auto; display: block; font: 11px ui-monospace, Menlo, Consolas, monospace; fill: var(--apagado); }
+svg path { fill: none; } svg .real { stroke: var(--acento); stroke-width: 2.5; } svg .ideal { stroke: var(--apagado); stroke-dasharray: 5 5; stroke-width: 1.5; }
+svg .alcance { stroke: var(--tinta); stroke-opacity: .35; stroke-width: 1.5; } svg circle { fill: var(--acento); } svg .rejilla { stroke: var(--raya); }
+.leyenda { font-size: 13px; color: var(--apagado); }
+.leyenda i { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin: 0 6px 0 12px; border-top: 2.5px solid var(--acento); }
+.leyenda i.ideal { border-top: 1.5px dashed var(--apagado); } .leyenda i.alcance { border-top: 1.5px solid rgba(26,23,20,.35); }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px 7px 0; border-top: 1px solid var(--raya); }
+th { border-top: 0; }
+td:first-child, td:nth-child(6), td:nth-child(7) { white-space: nowrap; }
+tr:target, li:target { background: #FBEFE7; }
+.de-donde li { font-size: 14px; }
+.avisos li { color: var(--apagado); }
+footer { font: 400 12px/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--apagado); margin-top: 24px; }
+@media (max-width: 640px) { .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); } section { padding: 18px 16px; } }
+@media print { body { background: none; } section, .tarjeta { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<p class="antetitulo">El informe de tu sprint</p>
+<h1>Sprint 14</h1>
+<p class="fechas">Del lunes 16 de noviembre de 2026 al viernes 27 de noviembre de 2026 · 10 días laborables</p>
+<div class="frase"><p>Se hizo <a class="cifra" href="#cifra-hecho">35 puntos</a> de <a class="cifra" href="#cifra-alcance">53 puntos</a> (<a class="cifra" href="#cifra-porcentaje">66 %</a>): salió casi todo lo de cobrar y exportar, y la pantalla de resumen trimestral se queda para el siguiente porque a mitad entraron errores de clientes y la demo para ventas.</p></div>
+<div class="tarjetas">
+<a class="tarjeta principal" href="#cifra-hecho"><span class="rotulo">Hecho</span><span class="valor">35 puntos</span><span class="de">de 53 puntos · 66 %</span></a>
+<a class="tarjeta" href="#cifra-comprometido"><span class="rotulo">Comprometido al empezar</span><span class="valor">46 puntos</span><span class="de">hecho: 61 %</span></a>
+<a class="tarjeta" href="#cifra-anadido"><span class="rotulo">Entró a mitad</span><span class="valor">7 puntos</span><span class="de">4 tareas</span></a>
+<a class="tarjeta" href="#cifra-pendiente"><span class="rotulo">Se queda sin hacer</span><span class="valor">18 puntos</span><span class="de">4 tareas</span></a>
+</div>
+<section>
+<h2>Lo que quedaba cada día</h2>
+<svg viewBox="0 0 640 260" role="img" aria-label="Lo que quedaba al acabar cada día, frente a la línea ideal">
+<text x="36" y="224.0" text-anchor="end">0</text><line x1="44" x2="624" y1="220.0" y2="220.0" class="rejilla"/><text x="36" y="120.1" text-anchor="end">27</text><line x1="44" x2="624" y1="116.1" y2="116.1" class="rejilla"/><text x="36" y="20.0" text-anchor="end">53</text><line x1="44" x2="624" y1="16.0" y2="16.0" class="rejilla"/><path d="M44.0,42.9 L102.0,42.9 L160.0,42.9 L218.0,42.9 L276.0,31.4 L334.0,23.7 L392.0,23.7 L450.0,16.0 L508.0,16.0 L566.0,16.0 L624.0,16.0" class="alcance"/><path d="M44.0,42.9 L102.0,60.6 L160.0,78.4 L218.0,96.1 L276.0,113.8 L334.0,131.5 L392.0,149.2 L450.0,166.9 L508.0,184.6 L566.0,202.3 L624.0,220.0" class="ideal"/><path d="M44.0,42.9 L102.0,42.9 L160.0,58.3 L218.0,77.6 L276.0,77.6 L334.0,77.6 L392.0,96.8 L450.0,119.9 L508.0,131.5 L566.0,150.7 L624.0,150.7" class="real"/><circle cx="44.0" cy="42.9" r="3"><title>Al empezar: quedaban 46 puntos</title></circle><circle cx="102.0" cy="42.9" r="3"><title>lunes 16 de noviembre de 2026: quedaban 46 puntos</title></circle><circle cx="160.0" cy="58.3" r="3"><title>martes 17 de noviembre de 2026: quedaban 42 puntos</title></circle><circle cx="218.0" cy="77.6" r="3"><title>miércoles 18 de noviembre de 2026: quedaban 37 puntos</title></circle><circle cx="276.0" cy="77.6" r="3"><title>jueves 19 de noviembre de 2026: quedaban 37 puntos</title></circle><circle cx="334.0" cy="77.6" r="3"><title>viernes 20 de noviembre de 2026: quedaban 37 puntos</title></circle><circle cx="392.0" cy="96.8" r="3"><title>lunes 23 de noviembre de 2026: quedaban 32 puntos</title></circle><circle cx="450.0" cy="119.9" r="3"><title>martes 24 de noviembre de 2026: quedaban 26 puntos</title></circle><circle cx="508.0" cy="131.5" r="3"><title>miércoles 25 de noviembre de 2026: quedaban 23 puntos</title></circle><circle cx="566.0" cy="150.7" r="3"><title>jueves 26 de noviembre de 2026: quedaban 18 puntos</title></circle><circle cx="624.0" cy="150.7" r="3"><title>viernes 27 de noviembre de 2026: quedaban 18 puntos</title></circle><text x="102.0" y="238" text-anchor="middle">L 16</text><text x="160.0" y="238" text-anchor="middle">M 17</text><text x="218.0" y="238" text-anchor="middle">X 18</text><text x="276.0" y="238" text-anchor="middle">J 19</text><text x="334.0" y="238" text-anchor="middle">V 20</text><text x="392.0" y="238" text-anchor="middle">L 23</text><text x="450.0" y="238" text-anchor="middle">M 24</text><text x="508.0" y="238" text-anchor="middle">X 25</text><text x="566.0" y="238" text-anchor="middle">J 26</text><text x="624.0" y="238" text-anchor="middle">V 27</text>
+</svg>
+<p class="leyenda"><i></i>lo que quedaba <i class="ideal"></i>a ritmo constante desde lo comprometido <i class="alcance"></i>el alcance, con lo que entró</p>
+</section>
+<section><h2>Qué se terminó</h2>
+<ul><li>Exportar a PDF y el recordatorio de cobro por correo (<a class="tarea" href="#fila-FAC-101" title="Exportar facturas a PDF">FAC-101</a>, <a class="tarea" href="#fila-FAC-102" title="Recordatorio de cobro por correo">FAC-102</a>), lo que más pesaba de lo comprometido.</li><li>Los errores del IVA con céntimos y de la fecha en inglés (<a class="tarea" href="#fila-FAC-103" title="El IVA se redondea mal con céntimos">FAC-103</a>, <a class="tarea" href="#fila-FAC-108" title="La fecha de vencimiento sale en inglés">FAC-108</a>), los primeros días.</li><li>De lo comprometido al empezar se hizo <a class="cifra" href="#cifra-hecho_comprometido">28 puntos</a> de <a class="cifra" href="#cifra-comprometido">46 puntos</a> (<a class="cifra" href="#cifra-porcentaje_comprometido">61 %</a>).</li></ul></section>
+<section><h2>Qué se quedó y por qué</h2>
+<ul><li><strong>La pantalla de resumen trimestral</strong> (<a class="tarea" href="#fila-FAC-107" title="Pantalla de resumen trimestral">FAC-107</a>) no se empezó: el equipo decidió atender antes los errores que llegaban de clientes.</li><li><strong>Importar clientes desde un CSV</strong> (<a class="tarea" href="#fila-FAC-105" title="Importar clientes desde un CSV">FAC-105</a>) va a medias: los archivos de prueba que mandó soporte no venían todos en el mismo formato.</li><li><strong>La numeración por series</strong> (<a class="tarea" href="#fila-FAC-111" title="Numeración por series">FAC-111</a>) está hecha y espera revisión.</li><li>En total se quedan <a class="cifra" href="#cifra-pendiente">18 puntos</a> sin hacer (<a class="cifra" href="#cifra-tareas_pendientes">4 tareas</a>).</li></ul></section>
+<section><h2>Lo que entró a mitad</h2>
+<ul><li>Entraron <a class="cifra" href="#cifra-anadido">7 puntos</a> (<a class="cifra" href="#cifra-tareas_anadidas">4 tareas</a>) y se hizo <a class="cifra" href="#cifra-hecho_anadido">7 puntos</a>: el logo que no se guardaba en Safari (<a class="tarea" href="#fila-FAC-115" title="No se guarda el logo en Safari">FAC-115</a>), la factura rectificativa sin número (<a class="tarea" href="#fila-FAC-116" title="Factura rectificativa sin número">FAC-116</a>) y la demo para ventas (<a class="tarea" href="#fila-FAC-117" title="Preparar la demo para ventas">FAC-117</a>).</li><li>El aviso de la cuota de autónomos (<a class="tarea" href="#fila-FAC-118" title="Aviso de la cuota de autónomos">FAC-118</a>) entró sin estimar: no suma en las cuentas.</li></ul></section>
+<section><h2>Para el próximo sprint</h2>
+<p><strong>Decisión propuesta:</strong> guardar un hueco para errores de clientes en lugar de comprometer todo el sprint, y estimar <a class="tarea" href="#fila-FAC-118" title="Aviso de la cuota de autónomos">FAC-118</a> antes de empezar. Lo decide el equipo.</p></section>
+<section class="avisos"><h2>Lo que estas cuentas no saben</h2>
+<ul>
+<li>El export dice cuándo se creó cada tarea, no cuándo entró en el sprint: una tarea antigua que se metió a mitad cuenta como comprometida al empezar.</li>
+<li>Cuenta en puntos, por días laborables y sin horas.</li>
+<li>Cuentan como hechos estos estados: Done.</li>
+<li>Sin estimar (cuentan 0 puntos): FAC-118.</li>
+</ul></section>
+<section class="de-donde"><h2>De dónde sale cada cifra</h2>
+<ul>
+<li id="cifra-sprint"><strong>Sprint 14</strong> <code>{sprint}</code>. El nombre del sprint, del export o de --nombre.</li>
+<li id="cifra-inicio"><strong>lunes 16 de noviembre de 2026</strong> <code>{inicio}</code>. El primer día del sprint, como se pasó con --inicio.</li>
+<li id="cifra-fin"><strong>viernes 27 de noviembre de 2026</strong> <code>{fin}</code>. El último día del sprint, como se pasó con --fin.</li>
+<li id="cifra-dias"><strong>10 días laborables</strong> <code>{dias}</code>. De lunes a viernes entre el primer día y el último, los dos incluidos.</li>
+<li id="cifra-comprometido"><strong>46 puntos</strong> <code>{comprometido}</code>. Lo que ya estaba creado el primer día del sprint. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-105">FAC-105</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-107">FAC-107</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>, <a href="#fila-FAC-111">FAC-111</a>.</li>
+<li id="cifra-anadido"><strong>7 puntos</strong> <code>{anadido}</code>. Lo que se creó después del primer día. Filas: <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>, <a href="#fila-FAC-118">FAC-118</a>.</li>
+<li id="cifra-alcance"><strong>53 puntos</strong> <code>{alcance}</code>. Lo comprometido más lo que entró a mitad. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-105">FAC-105</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-107">FAC-107</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>, <a href="#fila-FAC-111">FAC-111</a>, <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>, <a href="#fila-FAC-118">FAC-118</a>.</li>
+<li id="cifra-hecho"><strong>35 puntos</strong> <code>{hecho}</code>. Lo que el último día estaba en un estado de hecho. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>, <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>.</li>
+<li id="cifra-pendiente"><strong>18 puntos</strong> <code>{pendiente}</code>. Lo que el último día no estaba hecho. Filas: <a href="#fila-FAC-105">FAC-105</a>, <a href="#fila-FAC-107">FAC-107</a>, <a href="#fila-FAC-111">FAC-111</a>, <a href="#fila-FAC-118">FAC-118</a>.</li>
+<li id="cifra-hecho_comprometido"><strong>28 puntos</strong> <code>{hecho_comprometido}</code>. De lo comprometido, lo que se terminó. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>.</li>
+<li id="cifra-hecho_anadido"><strong>7 puntos</strong> <code>{hecho_anadido}</code>. De lo que entró a mitad, lo que se terminó. Filas: <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>.</li>
+<li id="cifra-porcentaje"><strong>66 %</strong> <code>{porcentaje}</code>. Lo hecho entre todo el alcance, redondeado. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>, <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>.</li>
+<li id="cifra-porcentaje_comprometido"><strong>61 %</strong> <code>{porcentaje_comprometido}</code>. Lo hecho de lo comprometido entre lo comprometido, redondeado. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>.</li>
+<li id="cifra-tareas"><strong>15 tareas</strong> <code>{tareas}</code>. Todas las tareas del sprint. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-105">FAC-105</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-107">FAC-107</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>, <a href="#fila-FAC-111">FAC-111</a>, <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>, <a href="#fila-FAC-118">FAC-118</a>.</li>
+<li id="cifra-tareas_hechas"><strong>11 tareas</strong> <code>{tareas_hechas}</code>. Las tareas hechas. Filas: <a href="#fila-FAC-101">FAC-101</a>, <a href="#fila-FAC-102">FAC-102</a>, <a href="#fila-FAC-103">FAC-103</a>, <a href="#fila-FAC-104">FAC-104</a>, <a href="#fila-FAC-106">FAC-106</a>, <a href="#fila-FAC-108">FAC-108</a>, <a href="#fila-FAC-109">FAC-109</a>, <a href="#fila-FAC-110">FAC-110</a>, <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>.</li>
+<li id="cifra-tareas_pendientes"><strong>4 tareas</strong> <code>{tareas_pendientes}</code>. Las tareas sin hacer. Filas: <a href="#fila-FAC-105">FAC-105</a>, <a href="#fila-FAC-107">FAC-107</a>, <a href="#fila-FAC-111">FAC-111</a>, <a href="#fila-FAC-118">FAC-118</a>.</li>
+<li id="cifra-tareas_anadidas"><strong>4 tareas</strong> <code>{tareas_anadidas}</code>. Las tareas que entraron a mitad. Filas: <a href="#fila-FAC-115">FAC-115</a>, <a href="#fila-FAC-116">FAC-116</a>, <a href="#fila-FAC-117">FAC-117</a>, <a href="#fila-FAC-118">FAC-118</a>.</li>
+<li id="cifra-descartadas"><strong>0 tareas</strong> <code>{descartadas}</code>. Las tareas descartadas (canceladas, duplicadas…): no cuentan ni como hechas ni como pendientes.</li>
+<li id="cifra-sin_estimar"><strong>1 tarea</strong> <code>{sin_estimar}</code>. Las tareas sin puntos (cuentan cero). Filas: <a href="#fila-FAC-118">FAC-118</a>.</li>
+</ul>
+<div class="tabla"><table>
+<thead><tr><th>Clave</th><th>Tarea</th><th>Tipo</th><th>Estado</th><th>Puntos</th><th>Creada</th><th>Resuelta</th><th>Cuenta como</th><th>Fila del CSV</th></tr></thead>
+<tbody>
+<tr id="fila-FAC-101"><td><code>FAC-101</code></td><td>Exportar facturas a PDF</td><td>Story</td><td>Done</td><td>5</td><td>2026-11-10</td><td>2026-11-18</td><td>al empezar · hecha</td><td>2</td></tr>
+<tr id="fila-FAC-102"><td><code>FAC-102</code></td><td>Recordatorio de cobro por correo</td><td>Story</td><td>Done</td><td>8</td><td>2026-11-11</td><td>2026-11-24</td><td>al empezar · hecha</td><td>3</td></tr>
+<tr id="fila-FAC-103"><td><code>FAC-103</code></td><td>El IVA se redondea mal con céntimos</td><td>Bug</td><td>Done</td><td>3</td><td>2026-11-12</td><td>2026-11-17</td><td>al empezar · hecha</td><td>4</td></tr>
+<tr id="fila-FAC-104"><td><code>FAC-104</code></td><td>Filtro de facturas por cliente</td><td>Story</td><td>Done</td><td>3</td><td>2026-11-12</td><td>2026-11-19</td><td>al empezar · hecha</td><td>5</td></tr>
+<tr id="fila-FAC-105"><td><code>FAC-105</code></td><td>Importar clientes desde un CSV</td><td>Story</td><td>In Progress</td><td>5</td><td>2026-11-13</td><td></td><td>al empezar · pendiente</td><td>6</td></tr>
+<tr id="fila-FAC-106"><td><code>FAC-106</code></td><td>Actualizar la librería de PDF</td><td>Task</td><td>Done</td><td>2</td><td>2026-11-13</td><td>2026-11-20</td><td>al empezar · hecha</td><td>7</td></tr>
+<tr id="fila-FAC-107"><td><code>FAC-107</code></td><td>Pantalla de resumen trimestral</td><td>Story</td><td>To Do</td><td>8</td><td>2026-11-13</td><td></td><td>al empezar · pendiente</td><td>8</td></tr>
+<tr id="fila-FAC-108"><td><code>FAC-108</code></td><td>La fecha de vencimiento sale en inglés</td><td>Bug</td><td>Done</td><td>1</td><td>2026-11-16</td><td>2026-11-17</td><td>al empezar · hecha</td><td>9</td></tr>
+<tr id="fila-FAC-109"><td><code>FAC-109</code></td><td>Duplicar una factura</td><td>Story</td><td>Done</td><td>3</td><td>2026-11-11</td><td>2026-11-25</td><td>al empezar · hecha</td><td>10</td></tr>
+<tr id="fila-FAC-110"><td><code>FAC-110</code></td><td>Pruebas de la serie de facturación, de principio a fin</td><td>Task</td><td>Done</td><td>3</td><td>2026-11-12</td><td>2026-11-26</td><td>al empezar · hecha</td><td>11</td></tr>
+<tr id="fila-FAC-111"><td><code>FAC-111</code></td><td>Numeración por series</td><td>Story</td><td>In Review</td><td>5</td><td>2026-11-10</td><td></td><td>al empezar · pendiente</td><td>12</td></tr>
+<tr id="fila-FAC-115"><td><code>FAC-115</code></td><td>No se guarda el logo en Safari</td><td>Bug</td><td>Done</td><td>3</td><td>2026-11-19</td><td>2026-11-23</td><td>a mitad · hecha</td><td>13</td></tr>
+<tr id="fila-FAC-116"><td><code>FAC-116</code></td><td>Factura rectificativa sin número</td><td>Bug</td><td>Done</td><td>2</td><td>2026-11-24</td><td>2026-11-26</td><td>a mitad · hecha</td><td>14</td></tr>
+<tr id="fila-FAC-117"><td><code>FAC-117</code></td><td>Preparar la demo para ventas</td><td>Task</td><td>Done</td><td>2</td><td>2026-11-20</td><td>2026-11-23</td><td>a mitad · hecha</td><td>15</td></tr>
+<tr id="fila-FAC-118"><td><code>FAC-118</code></td><td>Aviso de la cuota de autónomos</td><td>Story</td><td>To Do</td><td>sin estimar</td><td>2026-11-25</td><td></td><td>a mitad · pendiente</td><td>16</td></tr>
+</tbody></table></div>
+</section>
+<footer>Las cuentas las hace el código de <a href="https://github.com/CardanSchool/informe-del-sprint">informe-del-sprint</a> a partir del export; el texto lo escribe tu asistente con esas cifras.<br>
+Hecho con El informe de tu sprint · Cardan School · www.cardanschool.com</footer>
+</main>
+</body>
+</html>

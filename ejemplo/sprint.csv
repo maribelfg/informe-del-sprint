@@ -1,0 +1,16 @@
+Issue key,Summary,Issue Type,Status,Assignee,Custom field (Story Points),Created,Resolved,Sprint
+FAC-101,Exportar facturas a PDF,Story,Done,Lucía Martín,5,2026-11-10 10:02,2026-11-18 16:40,Sprint 14
+FAC-102,Recordatorio de cobro por correo,Story,Done,Andrés Gil,8,2026-11-11 09:15,2026-11-24 12:05,Sprint 14
+FAC-103,El IVA se redondea mal con céntimos,Bug,Done,Lucía Martín,3,2026-11-12 17:30,2026-11-17 11:20,Sprint 14
+FAC-104,Filtro de facturas por cliente,Story,Done,Sara Ruiz,3,2026-11-12 11:00,2026-11-19 15:45,Sprint 14
+FAC-105,Importar clientes desde un CSV,Story,In Progress,Andrés Gil,5,2026-11-13 10:30,,Sprint 14
+FAC-106,Actualizar la librería de PDF,Task,Done,Sara Ruiz,2,2026-11-13 12:10,2026-11-20 10:00,Sprint 14
+FAC-107,Pantalla de resumen trimestral,Story,To Do,,8,2026-11-13 16:00,,Sprint 14
+FAC-108,La fecha de vencimiento sale en inglés,Bug,Done,Lucía Martín,1,2026-11-16 08:50,2026-11-17 09:30,Sprint 14
+FAC-109,Duplicar una factura,Story,Done,Sara Ruiz,3,2026-11-11 13:20,2026-11-25 17:10,Sprint 14
+FAC-110,"Pruebas de la serie de facturación, de principio a fin",Task,Done,Andrés Gil,3,2026-11-12 09:40,2026-11-26 13:00,Sprint 14
+FAC-111,Numeración por series,Story,In Review,Lucía Martín,5,2026-11-10 15:00,,Sprint 14
+FAC-115,No se guarda el logo en Safari,Bug,Done,Sara Ruiz,3,2026-11-19 10:05,2026-11-23 18:30,Sprint 14
+FAC-116,Factura rectificativa sin número,Bug,Done,Lucía Martín,2,2026-11-24 09:00,2026-11-26 16:20,Sprint 14
+FAC-117,Preparar la demo para ventas,Task,Done,Andrés Gil,2,2026-11-20 11:30,2026-11-23 10:15,Sprint 14
+FAC-118,Aviso de la cuota de autónomos,Story,To Do,,,2026-11-25 12:00,,Sprint 14

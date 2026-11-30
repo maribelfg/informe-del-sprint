@@ -1,0 +1,18 @@
+{
+  "name": "informe-del-sprint",
+  "version": "0.1.0",
+  "description": "El informe de tu sprint desde el export de Jira, Linear o ClickUp: las cuentas las hace un programa, cada cifra lleva a su fila y tu asistente de IA escribe el porqué.",
+  "license": "MIT",
+  "author": "Cardan School",
+  "homepage": "https://github.com/CardanSchool/informe-del-sprint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CardanSchool/informe-del-sprint.git"
+  },
+  "keywords": ["sprint", "burndown", "jira", "linear", "clickup", "csv", "ai-agents", "agents-md", "claude-code", "no-dependencies"],
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "bin": { "informe-del-sprint": "informe.mjs" },
+  "scripts": { "build": "node src/build.mjs", "test": "node --test" }
+}

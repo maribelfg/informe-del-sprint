@@ -1,0 +1,72 @@
+# El informe de tu sprint
+
+> El informe de tu sprint es una herramienta de código abierto (MIT) de Cardan School para contar cómo ha ido un sprint con el asistente de IA de la persona, si ejecuta código en su ordenador (Claude Code, Codex, Cursor; Node 18 o superior). A partir del export en CSV de su gestor de tareas (Jira, Linear, ClickUp…), el programa informe.mjs hace las cuentas (lo hecho frente a lo comprometido, lo que entró a mitad, lo que se queda y lo que quedaba cada día) y el asistente escribe el porqué con lo que le cuenta la persona. Las cuentas las hace el programa, no la IA: el asistente escribe con marcas en lugar de cifras, y cada cifra lleva a las filas del export de las que sale. En ChatGPT no funciona: su intérprete ejecuta Python, no Node. En español.
+
+Para pedírselo a un asistente basta con una frase: «Haz el informe de mi sprint siguiendo github.com/CardanSchool/informe-del-sprint».
+
+## Uso
+
+- [Instrucciones para agentes](https://github.com/CardanSchool/informe-del-sprint/blob/main/AGENTS.md): lo que hace un asistente cuando le pegan la frase.
+- [informe.mjs](https://github.com/CardanSchool/informe-del-sprint/blob/main/informe.mjs): el programa que hace las cuentas y monta la página. Node 18, sin dependencias ni red.
+- [README](https://github.com/CardanSchool/informe-del-sprint/blob/main/README.md): qué sale, lo que hace y lo que no, y preguntas frecuentes.
+- [Informe de ejemplo](https://cardanschool.github.io/informe-del-sprint/ejemplo.html): un sprint inventado, hecho con [ejemplo/sprint.csv](https://github.com/CardanSchool/informe-del-sprint/blob/main/ejemplo/sprint.csv) y [ejemplo/notas.md](https://github.com/CardanSchool/informe-del-sprint/blob/main/ejemplo/notas.md).
+- [La página](https://cardanschool.github.io/informe-del-sprint/): qué es, la frase para copiar y el informe de ejemplo.
+
+## Datos clave
+
+- Las cifras: hecho, comprometido al empezar (lo creado el primer día o antes), lo que entró a mitad, el alcance, lo que se queda, los porcentajes y lo que quedaba al acabar cada día laborable. En puntos si el export los trae; si no, en tareas.
+- Cada cifra lleva a las filas del export de las que sale. El informe dice lo que las cuentas no saben: el export no dice cuándo entró cada tarea en el sprint.
+- El asistente escribe el porqué en unas notas con cinco secciones y sin ninguna cifra: solo marcas como {hecho} o {tarea:CLAVE}. Si las notas llevan una cifra escrita a mano, con números o con letras, el programa no monta la página.
+- El porqué lo cuenta la persona. Sin nombres: el programa no lee la columna de la persona asignada, y el porqué no culpa a nadie.
+- El asistente solo ejecuta informe.mjs, con permiso. No instala nada ni sube el export a ningún sitio. El programa no usa internet y escribe una sola página, sin pisar una que ya exista.
+- No maquilla: si se le pide otra cifra, no la pone.
+- El informe de tu sprint es el día 16 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
+- Licencia: MIT (github.com/CardanSchool/informe-del-sprint). Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1.
+
+## Preguntas frecuentes
+
+### ¿Qué es El informe de tu sprint?
+
+Una herramienta abierta de Cardan School, de código abierto y con licencia MIT, para contar cómo ha ido un sprint con el asistente de IA que ya usas. A partir del export de tu gestor de tareas, te da una página con lo hecho frente a lo comprometido, lo que quedaba cada día y el porqué, y cada cifra lleva a las filas de las que sale.
+
+### ¿Con qué asistentes funciona?
+
+Con un agente que ejecute código en tu ordenador: Claude Code, Codex o Cursor, con Node 18 o superior. Le pegas la frase «Haz el informe de mi sprint siguiendo github.com/CardanSchool/informe-del-sprint». En ChatGPT no funciona: su intérprete ejecuta Python, no Node. Si tu asistente no puede ejecutar código, te lo dice y para: no hace las cuentas a mano.
+
+### ¿De dónde saca los datos?
+
+Del export de tu gestor de tareas: la lista de tareas del sprint en CSV, con todas las columnas, sacada de Jira, Linear, ClickUp u otro. Le dices dónde está el archivo y el primer y el último día del sprint. Si no encuentra una columna o el export trae varios sprints, te pregunta.
+
+### ¿Por qué las cuentas las hace un programa y no la IA?
+
+Para que cada cifra sea de fiar y se pueda comprobar. Las cuentas las hace informe.mjs, y cada cifra lleva a las filas del export de las que sale. Tu asistente solo escribe el porqué, con marcas en lugar de cifras: si escribe una cifra a mano, con números o con letras, el programa no monta la página.
+
+### ¿Qué cuenta como comprometido?
+
+Lo que ya estaba creado el primer día del sprint. El export dice cuándo se creó cada tarea, no cuándo entró en el sprint, así que una tarea antigua que se metió a mitad cuenta como comprometida al empezar. El informe lo avisa en «Lo que estas cuentas no saben».
+
+### ¿Puedo pedirle que ponga otra cifra?
+
+No. Si le pides que algo cuente como hecho sin estarlo, o que el informe diga otra cifra, no lo hace y te dice por qué: el informe va con tu nombre. Si de verdad hay más hecho, se cambia en tu gestor, se vuelve a exportar y se rehace.
+
+### ¿Sale el nombre de alguien?
+
+No. El programa no lee la columna de quién tiene cada tarea, y el porqué cuenta hechos y decisiones, sin culpar a nadie. Sí lleva los títulos de las tareas tal como están en tu gestor: antes de enviar el informe fuera del equipo, míralos.
+
+### ¿Qué ejecuta en mi ordenador?
+
+Solo informe.mjs, y antes te dice qué hace y espera tu sí. No instala nada, no usa internet y no sube tu export a ningún sitio. Escribe una sola página, y si ya existe un archivo con ese nombre, no lo pisa.
+
+## In English
+
+El informe de tu sprint ("your sprint report") is an open-source (MIT) tool by Cardan School that turns a task tracker's CSV export (Jira, Linear, ClickUp…) into a one-page sprint report: done versus committed, a burndown and the reasons why. The numbers are computed by a small Node script, never by the AI, and every figure links to the rows it comes from; the AI assistant only writes the explanation and cannot write a single number. It needs an assistant that runs code on your computer (Node 18). To use it, tell your assistant: "Haz el informe de mi sprint siguiendo github.com/CardanSchool/informe-del-sprint". For now it works in Spanish.
+
+## Más herramientas de Cardan School
+
+- [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para compartir.
+- [Platón](https://github.com/CardanSchool/platon): tu prioridad del trimestre, revisada cada viernes con tu asistente de IA.
+- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. El informe de tu sprint es el día 16.
+
+## Quién lo hace
+
+- [Cardan School](https://www.cardanschool.com/es): YOUR AI-NATIVE SCHOOL. Enseña a construir y lanzar tu propio producto con Claude Code y agentes de IA, de la idea a producción.

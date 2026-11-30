@@ -1,0 +1,110 @@
+:root {
+  --tinta: #1A1714; --papel: #F2EDE6; --blanco: #FFFFFF; --apagado: #6B6560; --raya: #DCD4C9; --acento: #C4693A;
+  --serif: "Source Serif 4", Georgia, serif; --mono: "Space Mono", ui-monospace, monospace; --sans: Inter, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  position: relative; margin: 0; background: var(--papel); color: var(--tinta); font: 400 17px/1.55 var(--sans);
+  background-image: linear-gradient(rgba(26, 23, 20, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(26, 23, 20, .045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+a { color: inherit; text-underline-offset: 3px; }
+.cabecera, main, .pie { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; }
+.marca img { display: block; height: 25px; width: auto; }
+.web { font: 700 12px/1 var(--mono); letter-spacing: .06em; color: var(--acento); text-decoration: none; }
+.antetitulo, .frase-rotulo { font: 400 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--apagado); }
+.intro { padding: 32px 0 40px; }
+.intro > p, .intro > h1 { max-width: 760px; }
+.intro > p:not(.antetitulo) { margin: 0 0 12px; font-size: 19px; }
+/* El gimbal de fondo, sangrando por la derecha. Su caja recorta lo que se sale para que la página no se desplace de lado. */
+.fondo { position: absolute; top: 0; left: 0; right: 0; height: 640px; overflow: hidden; pointer-events: none; }
+.gimbal { position: absolute; width: 620px; height: 620px; right: -230px; top: -20px; opacity: .07; }
+.cabecera, main, .pie { position: relative; }
+h1 { font: 600 clamp(36px, 6vw, 60px)/1.06 var(--serif); margin: 12px 0 20px; letter-spacing: -.01em; }
+h1 em { font-style: normal; color: var(--acento); white-space: nowrap; }
+h2 { font: 600 28px/1.15 var(--serif); margin: 0 0 8px; }
+.bloque { position: relative; background: var(--blanco); border: 1px solid var(--raya); border-radius: 2px; padding: 28px; margin: 0 0 24px; }
+.bloque > p { margin: 0 0 20px; max-width: 680px; }
+.bloque > ul { margin: 0; padding-left: 20px; max-width: 760px; }
+.bloque > ul li { margin: 0 0 10px; }
+code { font: 400 .9em/1.5 var(--mono); overflow-wrap: anywhere; }
+button { font: 700 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 14px 18px; border: 1px solid var(--tinta); border-radius: 2px; background: var(--blanco); color: var(--tinta); cursor: pointer; }
+button.principal { background: var(--tinta); color: var(--papel); }
+button:hover { border-color: var(--acento); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.frase { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--raya); border-bottom: 1px solid var(--raya); }
+.frase + .frase { border-top: 0; }
+.frase-rotulo { grid-column: 1 / -1; margin: 0; }
+.frase code { font-size: 15px; }
+.nota { color: var(--apagado); font-size: 15px; margin: 16px 0 0; }
+
+/* Tablas: la de «Qué sale» y las de la hoja de ejemplo. En pantallas estrechas, cada fila pasa a ser una ficha. */
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid var(--raya); }
+th { font: 400 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); border-top: 0; }
+td:first-child { white-space: nowrap; }
+#que-sale td:first-child { width: 1%; padding-right: 24px; }
+#que-sale table { margin: 0 0 4px; }
+.hoja td:nth-child(n+4) { color: var(--apagado); }
+.hoja td:first-child { padding-right: 14px; }
+
+/* El ejemplo: una hoja de papel con marcas de corte. */
+.hoja { position: relative; background: var(--papel); border: 1px solid var(--raya); border-radius: 2px; padding: 40px 44px; font-size: 15.5px; line-height: 1.55; }
+.hoja::before, .hoja::after { content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid rgba(26, 23, 20, .35); }
+.hoja::before { top: 12px; left: 12px; border-top-width: 1px; border-left-width: 1px; }
+.hoja::after { bottom: 12px; right: 12px; border-bottom-width: 1px; border-right-width: 1px; }
+.hoja h3 { font: 600 26px/1.15 var(--serif); margin: 0 0 12px; }
+.hoja h4 { font: 400 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--apagado); margin: 28px 0 10px; padding-top: 16px; border-top: 1px solid var(--raya); }
+.hoja p { margin: 0 0 12px; max-width: 760px; }
+.hoja ul, .hoja ol { margin: 0 0 12px; padding-left: 20px; max-width: 760px; }
+.hoja li { margin: 0 0 6px; }
+.hoja ol > li { margin: 0 0 10px; }
+.hoja a { overflow-wrap: anywhere; }
+.hoja td code { overflow-wrap: anywhere; }
+#reglas > ul { margin: 0 0 16px; }
+/* El informe de ejemplo, dentro de la página: un marco con su propio fondo, como una hoja. */
+.informe { display: block; width: 100%; height: 640px; margin: 0 0 4px; border: 1px solid var(--raya); border-radius: 2px; background: var(--papel); }
+/* Los pasos: quién hace qué (el código cuenta, el asistente escribe). */
+.pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: paso; }
+.pasos li { counter-increment: paso; border-top: 2px solid var(--tinta); padding: 10px 0 0; font-size: 15px; }
+.pasos li::before { content: "0" counter(paso); display: block; font: 400 12px/1.4 var(--mono); letter-spacing: .12em; color: var(--apagado); margin-bottom: 4px; }
+.pasos strong { display: block; }
+@media (max-width: 720px) { .pasos { grid-template-columns: 1fr; } .informe { height: 560px; } }
+#ejemplo .nota { margin: 8px 0 24px; }
+.hoja table { margin: 0 0 14px; }
+.hoja hr { border: 0; border-top: 1px solid var(--raya); margin: 24px 0 14px; }
+.hoja hr ~ p { color: var(--apagado); font-size: 13.5px; }
+.hoja hr ~ p:last-child { font: 400 12px/1.6 var(--mono); letter-spacing: .04em; margin: 0; }
+
+.pregunta { padding: 18px 0; border-top: 1px solid var(--raya); max-width: 760px; }
+.pregunta h3 { font: 600 19px/1.3 var(--serif); margin: 0 0 6px; }
+.pregunta p { margin: 0; }
+.privacidad { color: var(--apagado); font-size: 15px; margin: 8px 0 40px; }
+.pie { border-top: 1px solid rgba(26, 23, 20, .18); padding-top: 20px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 12px/1.6 var(--mono); letter-spacing: .04em; color: var(--apagado); }
+.pie p { margin: 0; }
+.pie .adviento { flex-basis: 100%; }
+
+@media (max-width: 720px) {
+  .gimbal { width: 400px; height: 400px; right: -190px; top: 40px; }
+  .intro > p:not(.antetitulo) { font-size: 17px; }
+  .bloque { padding: 20px 16px; }
+  .frase { grid-template-columns: 1fr; }
+  .frase button { justify-self: start; }
+  .hoja { padding: 30px 18px; }
+  .hoja h3 { font-size: 22px; }
+  table, tbody, tr, td { display: block; width: auto; }
+  thead { display: none; }
+  tr { padding: 10px 0; border-top: 1px solid var(--raya); }
+  td, #que-sale td:first-child { border: 0; padding: 2px 0; white-space: normal; width: auto; }
+  td:first-child { font-weight: 600; }
+  td[data-th]:not(:first-child)::before { content: attr(data-th) ": "; font: 400 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--apagado); }
+  #que-sale td[data-th]::before { content: none; }
+  td:empty { display: none; }
+}
+@media print {
+  body { background: none; }
+  .cabecera .web, .frase button, .privacidad { display: none; }
+}
