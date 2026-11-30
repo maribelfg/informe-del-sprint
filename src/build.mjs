@@ -17,7 +17,7 @@ const dataSvg = (txt) => `data:image/svg+xml;base64,${Buffer.from(txt).toString(
 // La lógica, cargada igual que en la página: una sola fuente para Node y para el navegador.
 export const logica = new Function(`${rd('logica.js')}
   return { NOMBRE, REPO, PAGINA, WEB, WEB_ES, FRASE, EJEMPLO, ADVIENTO, ADVIENTO_VISIBLE, ADVIENTO_DURANTE, ADVIENTO_DESPUES,
-    BUILDER_RECAP, PLATON, DIA, UTM_ORIGEN, UTM_CAMPANA, UTM_MEDIOS, conUtm, lineaAdviento };`)();
+    BUILDER_RECAP, PLATON, DIA, UTM_ORIGEN, UTM_CAMPANA, UTM_MEDIOS, TEMARIO_GIT, conUtm, lineaAdviento };`)();
 const L = logica;
 
 // --- Markdown → HTML, solo lo que usa el README: párrafos, listas, tablas, negrita, código y enlaces. Todo el texto

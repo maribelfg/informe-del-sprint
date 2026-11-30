@@ -257,10 +257,13 @@ const ADVIENTO_VISIBLE = 'www.cardanschool.com/adviento';
 const UTM_ORIGEN = 'informe-del-sprint';
 const UTM_CAMPANA = 'adviento-2026';
 const UTM_MEDIOS = ['readme', 'pagina', 'asistente'];
+// El temario del curso «Git, GitHub y Second Brain», que AGENTS.md cita una vez al acompañar un pull request.
+const TEMARIO_GIT = `${WEB_ES}/full-path-landing#temario`;
 function conUtm(url, medio) {
   if (!UTM_MEDIOS.includes(medio)) throw new Error(`Medio desconocido: ${medio}`);
-  if (url !== WEB_ES && url !== ADVIENTO) throw new Error(`A la web se enlaza con /es o con /adviento, no con ${url}`);
-  return `${url}?utm_source=${UTM_ORIGEN}&utm_medium=${medio}&utm_campaign=${UTM_CAMPANA}`;
+  if (url !== WEB_ES && url !== ADVIENTO && url !== TEMARIO_GIT) throw new Error(`A la web se enlaza con /es o con /adviento, no con ${url}`);
+  const [base, ancla] = url.split('#');
+  return `${base}?utm_source=${UTM_ORIGEN}&utm_medium=${medio}&utm_campaign=${UTM_CAMPANA}${ancla ? `#${ancla}` : ''}`;
 }
 
 // Lo que se enlaza además de la escuela y del repo: las otras dos herramientas abiertas, que ya son públicas.
