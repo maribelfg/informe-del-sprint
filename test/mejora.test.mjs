@@ -59,3 +59,16 @@ test('CONTRIBUTING.md dice qué se acepta, qué no y quién lo revisa, y el READ
   assert.ok(rd('README.md').includes('[`CONTRIBUTING.md`](CONTRIBUTING.md)'));
   assert.ok(plano(rd('README.md')).includes(`«${PEGADA}»`));
 });
+
+test('su nombre y su correo viajan en el commit: se le enseñan antes; copia en carpeta temporal; pruebas con su OK', () => {
+  const md = rd('AGENTS.md');
+  const s = plano(md.slice(md.indexOf('## Proponer una mejora')));
+  for (const t of ['Su nombre, su correo y las pruebas.', 'La copia del repo va en una carpeta temporal nueva',
+    'Un commit lleva el nombre y el correo de su configuración de git', 'el repo de la propuesta es público',
+    'Antes de guardar el cambio, enséñale los dos', 'su correo privado de GitHub (el que acaba en `users.noreply.github.com`',
+    'antes de pasarlas, díselo y espera su OK', 'Si no tiene Node, no instales nada: la propuesta dice que no se pasaron las pruebas.'])
+    assert.ok(s.includes(t), `falta «${t}»`);
+  // Va antes de que se guarde nada: entre «Lo suyo no viaja» y el temario, y los pasos siguen numerados
+  assert.ok(s.indexOf('Lo suyo no viaja') < s.indexOf('Su nombre, su correo') && s.indexOf('Su nombre, su correo') < s.indexOf('Una vez, en pequeño'));
+  assert.deepEqual([...md.slice(md.indexOf('## Proponer una mejora')).matchAll(/^(\d)\. /gm)].map((m) => Number(m[1])), [1, 2, 3, 4, 5, 6, 7]);
+});
