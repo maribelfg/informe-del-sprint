@@ -17,7 +17,7 @@ test('la pregunta va una vez, en el último mensaje, después de entregar el inf
   assert.equal(a.split(PREGUNTA).length - 1, 1, 'la pregunta, tal cual y una sola vez');
   const pregunta = a.indexOf(PREGUNTA);
   assert.ok(a.indexOf('## 7. Último mensaje') < pregunta && a.indexOf('antes de enviarla fuera del equipo, que los mire') < pregunta, 'después de entregar');
-  assert.ok(pregunta < a.indexOf('Y una sola línea al final de ese mensaje'), 'antes de la línea del calendario');
+  assert.ok(pregunta < a.indexOf('Y al final de ese mensaje, dos líneas y en este orden'), 'antes de las líneas del temario y del calendario');
   assert.ok(pregunta < a.indexOf(`es el día ${L.DIA} del calendario de adviento`));
   for (const t of ['Si dice que no, no vuelvas a sacarlo.', 'Va solo en el final de su primer informe', 'no la repitas',
     'si en la conversación apareció malestar fuerte, no la hagas']) assert.ok(a.includes(t), `falta «${t}»`);
@@ -38,7 +38,7 @@ test('la sección «Proponer una mejora» está al final, con sus pasos y el tem
     'no le pidas que lo instale', 'los pasos en la web de GitHub', 'Nunca pidas ni guardes claves, contraseñas ni tokens', 'Si no puedes ejecutar nada',
     'Si dice que no, o que lo deja, no lo vuelvas a sacar.', '`CONTRIBUTING.md`']) assert.ok(s.includes(t), `falta «${t}»`);
   assert.equal(s.split(`«Git, GitHub y Second Brain»: [temario](${L.conUtm(L.TEMARIO_GIT, 'asistente')})`).length - 1, 1);
-  assert.equal(md.split('full-path-landing').length - 1, 1, 'el temario sale una sola vez');
+  assert.equal(md.split('full-path-landing').length - 1, 3, 'el temario sale dos veces (al final del informe, con la dirección a la vista, y en «Proponer una mejora»)');
 });
 
 test('privacidad: copia aparte, nada de su sprint en el cambio ni en el PR, y la excepción a «solo informe.mjs»', () => {

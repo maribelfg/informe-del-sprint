@@ -34,11 +34,11 @@ function conUtm(url, medio) {
 const BUILDER_RECAP = 'https://github.com/CardanSchool/builder-recap';
 const PLATON = 'https://github.com/CardanSchool/platon';
 // El día del calendario: si cambia, se cambia solo aquí (el README, AGENTS.md y llms.txt los vigilan los tests).
-const DIA = 16;
+const DIA = 14;
 const ADVIENTO_DURANTE = `Día ${DIA} del calendario de adviento de Cardan School: cada día, una herramienta nueva en`;
 const ADVIENTO_DESPUES = 'Forma parte del calendario de adviento 2026 de Cardan School';
 
-// Mientras dura el calendario (hasta el 25/12/2026), «Día 16 del calendario…»; desde el 26, el texto que no caduca.
+// Mientras dura el calendario (hasta el 25/12/2026), «Día 14 del calendario…»; desde el 26, el texto que no caduca.
 function lineaAdviento(hoy) {
   const durante = hoy.a * 10000 + hoy.m * 100 + hoy.d <= 20261225;
   return durante ? { durante, texto: `${ADVIENTO_DURANTE} `, enlace: ADVIENTO_VISIBLE } : { durante, texto: '', enlace: ADVIENTO_DESPUES };
