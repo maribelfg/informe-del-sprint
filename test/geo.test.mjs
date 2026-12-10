@@ -97,7 +97,7 @@ test('la imagen de los enlaces es horizontal, con sus medidas, su texto y su idi
 });
 
 test(`el calendario de adviento: día ${DIA}, en una sola constante; la línea del pie y la del último mensaje cambian después del 25/12/2026`, () => {
-  assert.equal(DIA, 16);
+  assert.equal(DIA, 14);
   const durante = L.lineaAdviento(f('2026-12-25')), despues = L.lineaAdviento(f('2026-12-26'));
   assert.equal(`${durante.texto}${durante.enlace}`, `Día ${DIA} del calendario de adviento de Cardan School: cada día, una herramienta nueva en www.cardanschool.com/adviento`);
   assert.equal(`${despues.texto}${despues.enlace}`, 'Forma parte del calendario de adviento 2026 de Cardan School');

@@ -20,7 +20,7 @@ Para pedírselo a un asistente basta con una frase: «Haz el informe de mi sprin
 - El porqué lo cuenta la persona. Sin nombres: el programa no lee la columna de la persona asignada, y el porqué no culpa a nadie.
 - El asistente solo ejecuta informe.mjs, con permiso. No instala nada ni sube el export a ningún sitio. El programa no usa internet y escribe una sola página, sin pisar una que ya exista.
 - No maquilla: si se le pide otra cifra, no la pone.
-- El informe de tu sprint es el día 16 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
+- El informe de tu sprint es el día 14 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
 - Licencia: MIT (github.com/CardanSchool/informe-del-sprint). Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1.
 
 ## Preguntas frecuentes
@@ -65,7 +65,7 @@ El informe de tu sprint ("your sprint report") is an open-source (MIT) tool by C
 
 - [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para compartir.
 - [Platón](https://github.com/CardanSchool/platon): tu prioridad del trimestre, revisada cada viernes con tu asistente de IA.
-- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. El informe de tu sprint es el día 16.
+- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. El informe de tu sprint es el día 14.
 
 ## Quién lo hace
 

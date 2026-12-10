@@ -48,10 +48,10 @@ test('README, AGENTS.md, SECURITY.md y las notas de ejemplo: cada enlace a la we
   for (const [f, m] of Object.entries(MEDIOS)) assert.deepEqual(faltas(rd(f), m), [], f);
   const urls = (f) => [...rd(f).matchAll(/\]\(([^)\s]+)\)/g)].map((x) => x[1]).filter(esWeb);
   assert.deepEqual([...new Set(urls('README.md'))].sort(), [L.conUtm(L.ADVIENTO, 'readme'), L.conUtm(L.WEB_ES, 'readme')]);
-  assert.deepEqual(urls('AGENTS.md'), [L.conUtm(L.ADVIENTO, 'asistente'), L.conUtm(L.ADVIENTO, 'asistente'), L.conUtm(L.TEMARIO_GIT, 'asistente')],
-    'la línea del calendario, en las dos fechas, y el temario de Git en «Proponer una mejora»');
+  assert.deepEqual(urls('AGENTS.md'), [L.conUtm(L.TEMARIO_GIT, 'asistente'), L.conUtm(L.ADVIENTO, 'asistente'), L.conUtm(L.ADVIENTO, 'asistente'), L.conUtm(L.TEMARIO_GIT, 'asistente')],
+    'el temario al final del informe, la línea del calendario en las dos fechas y el temario en «Proponer una mejora»');
   assert.equal(L.conUtm(L.TEMARIO_GIT, 'asistente'), 'https://www.cardanschool.com/es/full-path-landing?utm_source=informe-del-sprint&utm_medium=asistente&utm_campaign=adviento-2026#temario', 'la marca va antes del ancla');
-  assert.ok(rd('AGENTS.md').replace(/\s+/g, ' ').includes('El enlace va entero, como está aquí'), 'el asistente no recorta el enlace');
+  assert.ok(rd('AGENTS.md').replace(/\s+/g, ' ').includes('Los enlaces van enteros, como están aquí'), 'el asistente no recorta los enlaces');
 });
 
 test('el informe: el pie, como texto, y ningún enlace a la web', () => {
